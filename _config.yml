@@ -1,53 +1,451 @@
-# Welcome to Jekyll!
-#
-# This config file is meant for settings that affect your whole blog, values
-# which you are expected to set up once and rarely edit after that. If you find
-# yourself editing this file very often, consider using Jekyll's data files
-# feature for the data you need to update frequently.
-#
-# For technical reasons, this file is *NOT* reloaded automatically when you use
-# 'bundle exec jekyll serve'. If you change this file, please restart the server process.
-#
-# If you need help with YAML syntax, here are some quick references for you:
-# https://learn-the-web.algonquindesign.ca/topics/markdown-yaml-cheat-sheet/#yaml
-# https://learnxinyminutes.com/docs/yaml/
-#
-# Site settings
-# These are used to personalize your new site. If you look in the HTML files,
-# you will see them accessed via {{ site.title }}, {{ site.email }}, and so on.
-# You can create any custom variable you would like, and they will be accessible
-# in the templates via {{ site.myvariable }}.
+layout: null
+title: Percy | Portafolio
+---
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Percy | Portafolio</title>
+  <style>
+    :root {
+      --bg-dark: #0f172a;
+      --bg-card: #1e293b;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --grad-start: #14b8a6;
+      --grad-mid: #2563eb;
+      --grad-end: #1e3a8a;
+      --accent: #38bdf8;
+    }
 
-title: pagina presentacion
-email: percyenriquebobadillaflores6@gmail.com
-description: >- # this means to ignore newlines until "baseurl:"
- bienvenidos a mi pagina web
-baseurl: "" # the subpath of your site, e.g. /blog
-url: "" # the base hostname & protocol for your site, e.g. http://example.com
-twitter_username: jekyllrb
-github_username:  jekyll
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-# Build settings
-theme: jekyll-theme-cayman
-plugins:
-  - jekyll-feed
+    html {
+      scroll-behavior: smooth;
+    }
 
-# Exclude from processing.
-# The following items will not be processed, by default.
-# Any item listed under the `exclude:` key here will be automatically added to
-# the internal "default list".
-#
-# Excluded items can be processed by explicitly listing the directories or
-# their entries' file path in the `include:` list.
-#
-# exclude:
-#   - .sass-cache/
-#   - .jekyll-cache/
-#   - gemfiles/
-#   - Gemfile
-#   - Gemfile.lock
-#   - node_modules/
-#   - vendor/bundle/
-#   - vendor/cache/
-#   - vendor/gems/
-#   - vendor/ruby/
+    body {
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      line-height: 1.6;
+    }
+
+    /* Barra de navegación */
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 8%;
+      background-color: rgba(15, 23, 42, 0.9);
+      backdrop-filter: blur(8px);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .logo {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #ffffff;
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.5rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.95rem;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: #ffffff;
+    }
+
+    /* Encabezado con degradado */
+    .hero {
+      background: linear-gradient(120deg, #0d9488 0%, #2563eb 55%, #1e3a8a 100%);
+      padding: 4.5rem 8%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2rem;
+      flex-wrap: wrap;
+    }
+
+    .hero-text {
+      max-width: 580px;
+    }
+
+    .hero-text h1 {
+      font-size: clamp(2.2rem, 5vw, 3.2rem);
+      font-weight: 800;
+      margin-bottom: 0.5rem;
+      line-height: 1.15;
+    }
+
+    .hero-text h2 {
+      font-size: 1.3rem;
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.92);
+      margin-bottom: 1rem;
+    }
+
+    .hero-text p {
+      color: rgba(255, 255, 255, 0.85);
+      margin-bottom: 1.8rem;
+      font-size: 1.05rem;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 0.75rem 1.5rem;
+      border-radius: 8px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: transform 0.2s, opacity 0.2s;
+      display: inline-block;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      opacity: 0.95;
+    }
+
+    .btn-primary {
+      background-color: #ffffff;
+      color: #0f172a;
+    }
+
+    .btn-secondary {
+      background-color: rgba(255, 255, 255, 0.15);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+    }
+
+    .hero-visual {
+      flex: 0 0 260px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .hero-visual img {
+      width: 100%;
+      max-width: 260px;
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.1);
+      padding: 0.75rem;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.25);
+    }
+
+    /* Secciones generales */
+    section {
+      padding: 3.5rem 8%;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .section-title {
+      font-size: 1.6rem;
+      font-weight: 700;
+      margin-bottom: 1.5rem;
+    }
+
+    /* Sobre mí */
+    .about-card {
+      background-color: var(--bg-card);
+      border-radius: 16px;
+      padding: 1.8rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .about-info {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+      max-width: 720px;
+    }
+
+    .avatar {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #14b8a6, #2563eb);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      flex-shrink: 0;
+    }
+
+    .location-badge {
+      background-color: rgba(56, 189, 248, 0.15);
+      color: var(--accent);
+      padding: 0.4rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    /* Habilidades */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 1rem;
+    }
+
+    .skill-card {
+      background-color: var(--bg-card);
+      border-radius: 12px;
+      padding: 1.1rem 1.2rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-weight: 600;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .skill-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+
+    .ic-blue { background: rgba(59, 130, 246, 0.2); }
+    .ic-green { background: rgba(16, 185, 129, 0.2); }
+    .ic-purple { background: rgba(139, 92, 246, 0.2); }
+    .ic-orange { background: rgba(249, 115, 22, 0.2); }
+    .ic-slate { background: rgba(148, 163, 184, 0.2); }
+
+    /* Proyectos */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .project-card {
+      background-color: var(--bg-card);
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .project-banner {
+      height: 150px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3.5rem;
+    }
+
+    .banner-web {
+      background: linear-gradient(135deg, #2563eb, #06b6d4);
+    }
+
+    .banner-net {
+      background: linear-gradient(135deg, #0f766e, #3b82f6);
+    }
+
+    .project-body {
+      padding: 1.4rem;
+    }
+
+    .project-body h3 {
+      font-size: 1.15rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .project-body p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin-bottom: 1rem;
+    }
+
+    .tags {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .tag {
+      background-color: rgba(255, 255, 255, 0.08);
+      color: #e2e8f0;
+      padding: 0.25rem 0.65rem;
+      border-radius: 6px;
+      font-size: 0.8rem;
+    }
+
+    /* Pie de página */
+    footer {
+      text-align: center;
+      padding: 2rem 8%;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    footer a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    @media (max-width: 768px) {
+      .hero {
+        text-align: center;
+        justify-content: center;
+      }
+      .hero-buttons {
+        justify-content: center;
+      }
+      .nav-links {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navegación -->
+  <nav>
+    <a href="#" class="logo">Percy | Portafolio</a>
+    <ul class="nav-links">
+      <li><a href="#inicio">Inicio</a></li>
+      <li><a href="#sobre-mi">Sobre mí</a></li>
+      <li><a href="#habilidades">Habilidades</a></li>
+      <li><a href="#proyectos">Proyectos</a></li>
+      <li><a href="#contacto">Contacto</a></li>
+    </ul>
+  </nav>
+
+  <!-- Portada / Hero -->
+  <header id="inicio" class="hero">
+    <div class="hero-text">
+      <h1>¡Hola! Soy Percy 👋</h1>
+      <h2>Estudiante de Plataformas de la Información</h2>
+      <p>Bienvenido a mi página personal. Soy estudiante de tecnología y me interesa el mundo de la programación, el desarrollo web, las redes informáticas y la creación de proyectos tecnológicos.</p>
+      <div class="hero-buttons">
+        <a href="#proyectos" class="btn btn-primary">Ver Proyectos</a>
+        <a href="#contacto" class="btn btn-secondary">Contacto</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <!-- Puedes cambiar esta URL por tu propia imagen en la carpeta /assets/ -->
+      <img src="https://raw.githubusercontent.com/LIEUM10/LIEUM10.github.io/main/assets/img/avatar.png" 
+           alt="Ilustración de desarrollador"
+           onerror="this.style.display='none'">
+    </div>
+  </header>
+
+  <!-- Sobre mí -->
+  <section id="sobre-mi">
+    <div class="about-card">
+      <div class="about-info">
+        <div class="avatar">👨‍💻</div>
+        <div>
+          <h2 class="section-title" style="margin-bottom: 0.4rem;">Sobre mí</h2>
+          <p style="color: var(--text-muted);">Actualmente estudio Plataformas de la Información en Puno, Perú. Me gusta aprender nuevas tecnologías, desarrollar proyectos y mejorar mis conocimientos en informática.</p>
+        </div>
+      </div>
+      <span class="location-badge">📍 Puno, Perú</span>
+    </div>
+  </section>
+
+  <!-- Habilidades -->
+  <section id="habilidades">
+    <h2 class="section-title">Mis habilidades</h2>
+    <div class="skills-grid">
+      <div class="skill-card">
+        <span class="skill-icon ic-blue">💻</span>
+        <span>Programación</span>
+      </div>
+      <div class="skill-card">
+        <span class="skill-icon ic-green">🌐</span>
+        <span>Desarrollo web</span>
+      </div>
+      <div class="skill-card">
+        <span class="skill-icon ic-purple">🗄️</span>
+        <span>Bases de datos SQL</span>
+      </div>
+      <div class="skill-card">
+        <span class="skill-icon ic-orange">🔌</span>
+        <span>Redes informáticas</span>
+      </div>
+      <div class="skill-card">
+        <span class="skill-icon ic-slate">🐙</span>
+        <span>Git y GitHub</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Proyectos -->
+  <section id="proyectos">
+    <h2 class="section-title">Mis proyectos</h2>
+    <div class="projects-grid">
+      <div class="project-card">
+        <div class="project-banner banner-web">🌍</div>
+        <div class="project-body">
+          <h3>Proyecto 1: Desarrollo web</h3>
+          <p>Creación de sitios web utilizando HTML, CSS y Jekyll.</p>
+          <div class="tags">
+            <span class="tag">HTML5</span>
+            <span class="tag">CSS3</span>
+            <span class="tag">Jekyll</span>
+          </div>
+        </div>
+      </div>
+      <div class="project-card">
+        <div class="project-banner banner-net">🖧</div>
+        <div class="project-body">
+          <h3>Proyecto 2: Redes informáticas</h3>
+          <p>Configuración de redes, VLAN, DHCP y direccionamiento IP.</p>
+          <div class="tags">
+            <span class="tag">VLAN</span>
+            <span class="tag">DHCP</span>
+            <span class="tag">IPv4</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pie de página / Contacto -->
+  <footer id="contacto">
+    <p>© 2026 Percy · Estudiante de Plataformas de la Información en Puno, Perú</p>
+    <p style="margin-top: 0.4rem;">
+      <a href="mailto:percyenriquebobadillaflores6@gmail.com">percyenriquebobadillaflores6@gmail.com</a> · 
+      <a href="https://github.com/LIEUM10" target="_blank">GitHub (@LIEUM10)</a>
+    </p>
+  </footer>
+
+</body>
+</html>
