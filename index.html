@@ -34,12 +34,14 @@ title: Percy | Portafolio
       line-height: 1.6;
     }
 
+    /* Navegación */
     nav {
       display: flex;
       justify-content: space-between;
       align-items: center;
       padding: 1rem 8%;
       background-color: rgba(15, 23, 42, 0.92);
+      backdrop-filter: blur(8px);
       position: sticky;
       top: 0;
       z-index: 100;
@@ -63,12 +65,14 @@ title: Percy | Portafolio
       color: var(--text-muted);
       text-decoration: none;
       font-size: 0.95rem;
+      transition: color 0.2s;
     }
 
     .nav-links a:hover {
       color: #ffffff;
     }
 
+    /* Portada con degradado */
     .hero {
       background: linear-gradient(120deg, #0d9488 0%, #2563eb 55%, #1e3a8a 100%);
       padding: 4.5rem 8%;
@@ -100,6 +104,7 @@ title: Percy | Portafolio
     .hero-text p {
       color: rgba(255, 255, 255, 0.88);
       margin-bottom: 1.8rem;
+      font-size: 1.05rem;
     }
 
     .hero-buttons {
@@ -114,6 +119,12 @@ title: Percy | Portafolio
       font-weight: 600;
       text-decoration: none;
       display: inline-block;
+      transition: transform 0.2s, opacity 0.2s;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      opacity: 0.95;
     }
 
     .btn-primary {
@@ -128,20 +139,24 @@ title: Percy | Portafolio
     }
 
     .hero-visual {
-      flex: 0 0 250px;
+      flex: 0 0 260px;
       display: flex;
       justify-content: center;
+      align-items: center;
     }
 
     .hero-visual img {
       width: 100%;
-      max-width: 240px;
+      max-width: 250px;
+      height: auto;
       border-radius: 18px;
       background: rgba(15, 23, 42, 0.35);
       padding: 0.5rem;
       box-shadow: 0 15px 35px rgba(0, 0, 0, 0.28);
+      display: block;
     }
 
+    /* Secciones */
     section {
       padding: 3.5rem 8%;
       max-width: 1200px;
@@ -154,6 +169,7 @@ title: Percy | Portafolio
       margin-bottom: 1.5rem;
     }
 
+    /* Sobre mí */
     .about-card {
       background-color: var(--bg-card);
       border-radius: 16px;
@@ -194,6 +210,7 @@ title: Percy | Portafolio
       font-weight: 600;
     }
 
+    /* Habilidades */
     .skills-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
@@ -223,6 +240,7 @@ title: Percy | Portafolio
       background: rgba(56, 189, 248, 0.15);
     }
 
+    /* Proyectos */
     .projects-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
@@ -276,6 +294,7 @@ title: Percy | Portafolio
       font-size: 0.8rem;
     }
 
+    /* Pie de página */
     footer {
       text-align: center;
       padding: 2rem 8%;
@@ -324,7 +343,11 @@ title: Percy | Portafolio
       </div>
     </div>
     <div class="hero-visual">
-      <img src="lieum(logo)%20peso%20menos%20de1%20mb.png" alt="Logo Lieum">
+      <img
+        src="lieum(logo)%20peso%20menos%20de1%20mb.png"
+        alt="Logo Lieum"
+        onerror="if (!this.dataset.triedAlt) { this.dataset.triedAlt = '1'; this.src = 'lieum%28logo%29%20peso%20menos%20de1%20mb.png'; }"
+      >
     </div>
   </header>
 
@@ -385,10 +408,4 @@ title: Percy | Portafolio
   <footer id="contacto">
     <p>© 2026 Percy · Estudiante de Plataformas de la Información en Puno, Perú</p>
     <p style="margin-top: 0.4rem;">
-      <a href="mailto:percyenriquebobadillaflores6@gmail.com">percyenriquebobadillaflores6@gmail.com</a> ·
-      <a href="https://github.com/LIEUM10" target="_blank">GitHub (@LIEUM10)</a>
-    </p>
-  </footer>
-
-</body>
-</html>
+      <a href="mailto:percyenriquebob
